@@ -21,7 +21,15 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # This repo uses SHA-256 object IDs, which actions/checkout can't fetch.
+      # A plain clone detects the object format from the remote.
+      - name: Clone repo
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git clone --depth 1 --branch "${GITHUB_REF_NAME}" \
+            "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+          git rev-parse --show-object-format
 
       - uses: actions/setup-python@v5
         with:
