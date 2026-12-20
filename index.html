@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>root/dev/vrc — CTF Team</title>
+  <meta name="description" content="root/dev/vrc — cybersecurity CTF team of Colegiul Național „Gheorghe Vrânceanu” Bacău. Soft outside. Hardcore inside.">
+  <meta name="theme-color" content="#0b0716">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="root/dev/vrc — CTF Team">
+  <meta property="og:description" content="Soft outside. Hardcore inside.">
+  <meta property="og:image" content="https://root-dev-vrc.github.io/assets/logo.jpg">
+  <meta property="og:url" content="https://root-dev-vrc.github.io/">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=JetBrains+Mono:wght@400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <a class="nav-brand" href="#top"><span class="dim">~/</span>root<span class="slash">/</span>dev<span class="slash">/</span>vrc</a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="#about">about</a>
+      <a href="#members">members</a>
+      <a href="#results">results</a>
+      <a href="#writeups">writeups</a>
+      <a href="#contact">contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- ── HERO ─────────────────────────────────────────── -->
+    <section class="hero">
+      <div class="hero-logo">
+        <img src="assets/logo.jpg" alt="root/dev/vrc logo: a teddy bear in a graduation cap with glowing purple eyes and lightning" width="640" height="640">
+      </div>
+      <div class="hero-text">
+        <p class="eyebrow">CTF TEAM · CYBERSECURITY</p>
+        <h1 class="title">root<span class="slash">/</span>dev<span class="slash">/</span>vrc</h1>
+        <p class="tagline">
+          <span class="soft">Soft outside.</span>
+          <span class="hard">Hardcore inside.</span>
+        </p>
+        <p class="school">Colegiul Național „Gheorghe Vrânceanu” · Bacău</p>
+        <div class="term" aria-label="terminal">
+          <div class="term-bar"><i></i><i></i><i></i><span>bash</span></div>
+          <pre class="term-body"><span class="p">bear@vrc:~$</span> <span id="typed"></span><span class="cursor">▌</span></pre>
+        </div>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://discord.gg/XtcRJjrF8e" target="_blank" rel="noopener">Join the Discord</a>
+          <a class="btn" href="https://ctftime.org/team/458689" target="_blank" rel="noopener">CTFtime</a>
+          <a class="btn" href="https://www.instagram.com/rootdevvrc/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── ABOUT ────────────────────────────────────────── -->
+    <section id="about" class="section">
+      <h2 class="h2"><span class="hash">#</span> about</h2>
+      <div class="about-grid">
+        <div class="card about-main">
+          <p>
+            We're <strong>root/dev/vrc</strong>, the capture-the-flag team of
+            Colegiul Național „Gheorghe Vrânceanu” in Bacău. We break things to learn
+            how they work: web apps, binaries, ciphers, packet captures and everything in between.
+          </p>
+          <p>
+            We look like a teddy bear. We play like one that got root.
+          </p>
+        </div>
+        <ul class="cats">
+          <li><span>web</span></li>
+          <li><span>pwn</span></li>
+          <li><span>rev</span></li>
+          <li><span>crypto</span></li>
+          <li><span>forensics</span></li>
+          <li><span>osint</span></li>
+          <li><span>misc</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ── MEMBERS ──────────────────────────────────────── -->
+    <section id="members" class="section">
+      <h2 class="h2"><span class="hash">#</span> members</h2>
+      <p class="sub">The people behind the bear.</p>
+      <div id="members-grid" class="members"></div>
+    </section>
+
+    <!-- ── RESULTS ──────────────────────────────────────── -->
+    <section id="results" class="section">
+      <h2 class="h2"><span class="hash">#</span> results</h2>
+      <p class="sub">Competitions we've played. Full history on <a href="https://ctftime.org/team/458689" target="_blank" rel="noopener">CTFtime</a>.</p>
+      <div id="results-box"></div>
+    </section>
+
+    <!-- ── WRITEUPS ─────────────────────────────────────── -->
+    <section id="writeups" class="section">
+      <h2 class="h2"><span class="hash">#</span> writeups</h2>
+      <p class="sub">How we solved it, after the flag dropped.</p>
+      <div id="writeups-box"></div>
+    </section>
+
+    <!-- ── CONTACT ──────────────────────────────────────── -->
+    <section id="contact" class="section">
+      <h2 class="h2"><span class="hash">#</span> contact</h2>
+      <div class="links">
+        <a class="link-card" href="https://discord.gg/XtcRJjrF8e" target="_blank" rel="noopener">
+          <span class="k">discord</span><span class="v">discord.gg/XtcRJjrF8e</span><span class="arrow">→</span>
+        </a>
+        <a class="link-card" href="https://www.instagram.com/rootdevvrc/" target="_blank" rel="noopener">
+          <span class="k">instagram</span><span class="v">@rootdevvrc</span><span class="arrow">→</span>
+        </a>
+        <a class="link-card" href="https://ctftime.org/team/458689" target="_blank" rel="noopener">
+          <span class="k">ctftime</span><span class="v">team/458689</span><span class="arrow">→</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><span class="dim">$</span> echo "soft outside. hardcore inside." <span class="dim">#</span> © <span id="year"></span> root/dev/vrc</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
