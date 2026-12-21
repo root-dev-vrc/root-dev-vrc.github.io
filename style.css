@@ -195,7 +195,7 @@ td.num { font-family: var(--mono); color: var(--muted); }
 /* contact */
 .links { display: grid; gap: 12px; max-width: 720px; }
 .link-card {
-  display: grid; grid-template-columns: 120px 1fr auto; align-items: center; gap: 16px;
+  position: relative; display: grid; grid-template-columns: 120px 1fr auto; align-items: center; gap: 16px;
   padding: 18px 22px; border-radius: var(--radius);
   background: var(--panel); border: 1px solid var(--line);
   font-family: var(--mono); color: var(--text);
@@ -203,8 +203,41 @@ td.num { font-family: var(--mono); color: var(--muted); }
 }
 .link-card:hover { border-color: var(--line-strong); box-shadow: var(--glow); transform: translateX(4px); color: var(--text); }
 .link-card .k { color: var(--purple); font-weight: 800; }
-.link-card .v { color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
+.link-card .v { color: var(--muted); overflow-wrap: anywhere; }
 .link-card .arrow { color: var(--purple-2); }
+
+/* copy-to-clipboard: <button class="copy" data-copy="text">label</button> */
+.copy {
+  position: relative; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px;
+  font: 600 14px var(--mono); color: var(--text);
+  padding: 9px 14px; border-radius: 10px;
+  border: 1px solid var(--line-strong); background: rgba(40, 22, 80, 0.35);
+  transition: background .15s, box-shadow .15s, border-color .15s;
+}
+.copy::after {
+  content: ""; width: 13px; height: 13px; flex: none;
+  background: currentColor; opacity: 0.6;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4'%3E%3Crect x='9' y='9' width='12' height='12' rx='2'/%3E%3Cpath d='M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4'%3E%3Crect x='9' y='9' width='12' height='12' rx='2'/%3E%3Cpath d='M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.copy:hover { background: rgba(90, 40, 180, 0.35); box-shadow: var(--glow); }
+.copy:focus-visible { outline: 2px solid var(--purple-2); outline-offset: 2px; }
+.copy[data-state="copied"] { border-color: #5fe3a1; }
+.copy[data-state="failed"] { border-color: #ff6b8a; }
+.copy[data-state]::before, .link-card[data-state]::before {
+  content: attr(data-tip);
+  position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%);
+  white-space: nowrap; pointer-events: none;
+  font: 600 12px var(--mono); padding: 4px 9px; border-radius: 6px;
+  background: #5fe3a1; color: #06130c;
+  animation: pop .15s ease-out;
+}
+.copy[data-state="failed"]::before, .link-card[data-state="failed"]::before { background: #ff6b8a; color: #1a0509; }
+/* contact cards can copy too: <a class="link-card" data-copy="..."> (same look, copies on click) */
+.link-card[data-state="copied"] { border-color: #5fe3a1; }
+.link-card[data-state="failed"] { border-color: #ff6b8a; }
+@keyframes pop { from { opacity: 0; transform: translate(-50%, 4px); } }
 
 .footer { text-align: center; padding: 40px 16px 56px; border-top: 1px solid var(--line); margin-top: 40px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
 
@@ -220,7 +253,7 @@ td.num { font-family: var(--mono); color: var(--muted); }
   }
   .nav-links.open { display: flex; }
   .nav-links a { padding: 14px clamp(16px, 4vw, 48px); border-top: 1px solid var(--line); }
-  .link-card { grid-template-columns: 90px 1fr auto; }
+  .link-card { grid-template-columns: 80px 1fr auto; gap: 12px; padding: 16px 18px; font-size: 14px; }
 }
 @media (max-width: 520px) {
   .members { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }

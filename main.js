@@ -109,6 +109,39 @@
   });
   nav.addEventListener("click", (e) => { if (e.target.tagName === "A") { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); } });
 
+  // ── copy-to-clipboard ─────────────────────────────
+  // Any element with class="copy" or a data-copy attribute copies on click:
+  //   <button class="copy" data-copy="text to copy">label</button>
+  // Without data-copy it copies its own text. data-copied="..." changes the confirmation text.
+  const copyText = async (text) => {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const ta = Object.assign(document.createElement("textarea"), { value: text });
+      ta.style.cssText = "position:fixed;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+  };
+  document.addEventListener("click", async (e) => {
+    const el = e.target.closest(".copy, [data-copy]");
+    if (!el) return;
+    e.preventDefault();
+    const text = el.dataset.copy ?? el.textContent.trim();
+    try {
+      await copyText(text);
+      el.dataset.state = "copied";
+      el.setAttribute("data-tip", el.dataset.copied || "copied!");
+    } catch {
+      el.dataset.state = "failed";
+      el.setAttribute("data-tip", "copy failed");
+    }
+    clearTimeout(el._copyT);
+    el._copyT = setTimeout(() => { delete el.dataset.state; }, 1500);
+  });
+
   $("year").textContent = new Date().getFullYear();
 
   // ── background: drifting hex rain ─────────────────

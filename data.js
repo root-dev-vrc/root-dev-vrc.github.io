@@ -21,7 +21,7 @@ window.SITE = {
   members: [
     { handle: "ianis", role: "captain" },
     { handle: "rei", role: "pwn", placeholder: false, avatar: "assets/rei.png", links: { github: "https://github.com/ReiReiGAMING" } },
-    { handle: "rares", role: "crypto" },
+    { handle: "rares", role: "crypto", avatar: "assets/rares.png", links: { github: "https://github.com/Raresmatei10" }},
     { handle: "joshua12", role: "misc" },
   ],
 
