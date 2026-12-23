@@ -3,7 +3,7 @@
   "season": 2026,
   "rating_place": null,
   "rating_points": null,
-  "country_place": 15,
+  "country_place": 16,
   "results": [
     {
       "event_id": 3472,
@@ -15,5 +15,5 @@
       "link": "https://ctftime.org/event/3472"
     }
   ],
-  "updated": "2026-12-22T14:13Z"
+  "updated": "2026-12-23T13:57Z"
 }
